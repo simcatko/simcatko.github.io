@@ -184,6 +184,40 @@ header h1 {
 
 .cv-item p { color: var(--text-sub); }
 
+.cv-jobs {
+    display: grid;
+    gap: 40px;
+    text-align: left;
+    margin-bottom: 40px;
+}
+
+.cv-job h4 {
+    border-left: 3px solid var(--accent);
+    padding-left: 15px;
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+}
+
+.cv-date {
+    color: var(--text-sub);
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    padding-left: 18px;
+    margin-bottom: 4px;
+}
+
+.cv-job ul {
+    list-style: none;
+    padding-left: 18px;
+    color: var(--text-sub);
+}
+
+.cv-job li + li { margin-top: 8px; }
+.cv-job strong { color: var(--text-main); font-weight: 600; }
+
+.cv-tools { text-align: left; }
+.cv-tools p { padding-left: 18px; }
+
 .btn-download {
     display: inline-block;
     padding: 15px 35px;
