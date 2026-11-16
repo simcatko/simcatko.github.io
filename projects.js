@@ -480,7 +480,8 @@ const PROJECTS = [
         client: "ottin",
         year: "2026",
         tools: ["Illustrator"],
-        desc: "Vytvorenie loga na mieru – vydra, ktorej tvár tvoria programátorské zátvorky { }, a nápis v hranatých zátvorkách. Farebná aj čiernobiela verzia, na svetlé aj tmavé pozadie, vo zvislom aj vodorovnom usporiadaní.",
+        desc: "Vytvorenie loga na mieru.",
+        link: ["Dizajn webovej stránky: otin.dev", "https://otin.dev/"],
         images: [
             ["ine/ottin.webp", 1182, 1054],
             ["ine/ottin-2.webp", 1182, 1054],

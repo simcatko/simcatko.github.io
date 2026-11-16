@@ -372,6 +372,8 @@ header h1 {
 .modal-year { color: var(--text-sub); margin-top: 5px; }
 .programs-tag { color: var(--accent); font-weight: 600; font-size: 0.85rem; margin: 10px 0 20px; }
 #modal-desc { color: var(--text-sub); font-size: 1.1rem; }
+.modal-link { display: inline-block; margin-top: 15px; color: var(--accent); font-weight: 600; text-decoration: none; }
+.modal-link:hover { text-decoration: underline; }
 
 /* =========================================
    NOVÉ: ŠTÝLY PRE FILTROVACIE TLAČIDLÁ

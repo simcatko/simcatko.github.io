@@ -54,6 +54,11 @@ function openModal(index) {
     document.getElementById('modal-programs').innerText = "Nástroje: " + p.tools.join(', ');
     document.getElementById('modal-desc').innerText = p.desc;
 
+    // Voliteľný odkaz, napr. na web: link: ["text", "https://..."]
+    const link = document.getElementById('modal-link');
+    link.style.display = p.link ? '' : 'none';
+    if (p.link) [link.innerText, link.href] = [p.link[0] + ' →', p.link[1]];
+
     // Náhľady a šípky len ak má projekt viac obrázkov
     const many = p.images.length > 1;
     const thumbs = document.getElementById('modal-thumbs');
