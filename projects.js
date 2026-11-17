@@ -4,7 +4,36 @@
 // Plná veľkosť je v Assets/<priečinok>/, náhľad v Assets/<priečinok>/nahlady/.
 const PROJECTS = [
     {
+        // Projekt len pre záložku "Projekty" (spája logo, visačky, kartičky a tričká CEC)
+        category: "projekty",
+        featured: 1,
+        title: "Central European Convention 2023",
+        client: "IAESTE Slovakia",
+        year: "2023",
+        tools: ["Illustrator", "Photoshop"],
+        desc: "Kompletný vizuálny koncept medzinárodnej konferencie Central European Convention 2023 (CEC Slovakia, Hrabovo): logo, visačky, zberateľské kartičky a tričká. Visačky (165 ks) vo 2 farbách – čierna pre organizátorov, ružová pre účastníkov. Zberateľské kartičky (225 ks) v zlatej a ružovej verzii.",
+        images: [
+            ["logo/logocec.webp", 1380, 1380],
+            ["tlac/v-05.webp", 1311, 1819],
+            ["tricko/cec.webp", 2000, 1389],
+            ["logo/logocec2.webp", 1380, 1380],
+            ["tlac/v-121.webp", 1311, 1819],
+            ["tlac/v-120.webp", 1311, 1819],
+            ["tlac/v-06.webp", 1311, 1819],
+            ["tlac/k-22.webp", 945, 1311],
+            ["tlac/k-12.webp", 945, 1311],
+            ["tlac/k-171.webp", 945, 1311],
+            ["tlac/k.webp", 945, 1311],
+            ["tricko/cec2.webp", 2000, 1389],
+            ["tricko/cec4.webp", 2000, 1402],
+            ["tricko/cec3.webp", 2000, 1402],
+            ["tricko/cec6.webp", 2000, 1402],
+            ["tricko/cec5.webp", 2000, 1402]
+        ]
+    },
+    {
         category: "tlac",
+        featured: 3,
         title: "Svadobné tlačoviny",
         client: "",
         year: "2026",
@@ -252,6 +281,7 @@ const PROJECTS = [
     },
     {
         category: "tlac",
+        featured: 2,
         title: "Narodeninový darček",
         client: "",
         year: "2022",

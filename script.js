@@ -10,6 +10,7 @@ function renderGallery() {
         const square = document.createElement('div');
         square.className = 'square';
         square.dataset.category = project.category;
+        if (project.featured) square.dataset.featured = project.featured;
         square.onclick = () => openModal(index);
 
         // Hlavná grafika navrchu, pri viacerých grafikách 2 ďalšie vykúkajú spoza nej
@@ -26,7 +27,7 @@ function renderGallery() {
         gallery.appendChild(square);
     });
 
-    sortByYear();
+    showCategory('all');
 }
 
 // Najnovší rok projektu, napr. "2024, 2023, 2022" → 2024
@@ -132,14 +133,28 @@ function filterGallery(event, category) {
     // 1. Zmení vzhľad tlačidiel (aby svietilo to, na ktoré si klikla)
     document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
     event.target.classList.add('active');
+    history.replaceState(null, '', category === 'all' ? location.pathname : '#' + category);
+    showCategory(category);
+}
 
-    // 2. Prejde všetky štvorce a skryje/zobrazí ich
+// "Projekty" = projekty s featured: 1, 2, 3 (v tomto poradí); category "projekty" sa ukazuje len tam
+function showCategory(category) {
     document.querySelectorAll('.square').forEach(square => {
-        square.classList.toggle('hide', category !== 'all' && square.dataset.category !== category);
+        const show = category === 'projekty' ? !!square.dataset.featured
+            : square.dataset.category !== 'projekty' && (category === 'all' || square.dataset.category === category);
+        square.classList.toggle('hide', !show);
+        if (category === 'projekty') square.style.order = square.dataset.featured || '';
     });
+    // Vo "Všetko" zoradí podľa roku
+    if (category !== 'projekty') sortByYear(category === 'all');
+}
 
-    // 3. Vo "Všetko" zoradí podľa roku
-    sortByYear(category === 'all');
+// Odkaz priamo na záložku, napr. simcatko.github.io/#projekty
+function openFromHash() {
+    const category = location.hash.slice(1);
+    const btn = [...document.querySelectorAll('.filter-btn')].find(b => b.getAttribute('onclick').includes(`'${category}'`));
+    if (btn) filterGallery({ target: btn }, category);
 }
 
 renderGallery();
+openFromHash();
